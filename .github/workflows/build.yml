@@ -1,0 +1,29 @@
+name: Windows .NET build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: .NET 10 SDK kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Paketleri geri yükle
+        run: dotnet restore .\YMH219.ImageClassifier\YMH219.ImageClassifier.csproj
+
+      - name: Release derlemesi
+        run: dotnet build .\YMH219.ImageClassifier\YMH219.ImageClassifier.csproj -c Release --no-restore

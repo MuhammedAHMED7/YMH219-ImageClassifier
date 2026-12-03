@@ -1,6 +1,71 @@
-# YMH219 Image Classifier
+# Surface Lab — YMH219 Görüntü Sınıflandırma
 
-> İlk iskelet. Uygulama özellikleri ve çalıştırma adımları geliştirme tamamlandığında bu dosyada güncellenecek.
+İki sınıflı beton yüzeyi görsel sınıflandırma uygulaması. ML.NET ile bir aktarım öğrenmesi modeli eğitir; seçilen görsel için **Çatlak** veya **Sağlam** tahmini ve sınıf skorlarını gösterir. Eğitim ve tahmin yerel bilgisayarda yapılır.
 
-Muhammed AHMED · 250541604
+**Öğrenci:** Muhammed AHMED · **Numara:** 250541604
+
+![Windows üzerinde çalışan Surface Lab arayüzü](docs/screenshots/01-arayuz.png)
+
+## Özellikler
+
+- .NET 10 Windows Forms arayüzü; yeniden boyutlandırılabilir pencere ve görsel önizleme.
+- ResNetV2-101 tabanlı ML.NET görüntü sınıflandırma ve model eğitme düğmesi.
+- Çatlak/Sağlam sınıfları için olasılık skorları.
+- Eğitim sırasında doğrulama kümesi kullanımı ve eğitimde bulunmayan ayrı test kümesinde doğruluk ölçümü.
+- Test kümesinden örnek açma; görselin gerçek etiketi ile tahmini karşılaştırma.
+- JPG, PNG ve BMP dosyalarını doğrulama; eksik/bozuk görsel ve model durumları için açıklayıcı hata mesajları.
+- Eğitilen model %LOCALAPPDATA%\YMH219\ImageClassifier\model.zip konumunda tutulur; kişisel görseller ve model dosyası depoya eklenmez.
+
+![Eğitilmiş modelle bağımsız test örneği sınıflandırma ekranı](docs/screenshots/02-test-tahmini.png)
+
+## Teknolojiler
+
+- C# / .NET 10 Windows Forms
+- ML.NET 6.0.0 ve Microsoft.ML.Vision 6.0.0
+- SciSharp.TensorFlow.Redist 2.16.0 (CPU)
+- ResNetV2-101 transfer learning
+
+## Veri kümesi
+
+Depodaki örnek veri, SDNET2018 beton çatlağı veri kümesinin 400 görsellik alt kümesidir: sınıf başına 160 eğitim ve 40 test örneği. Test klasörü eğitim sırasında kullanılmaz. Eğitim kümesinin yüzde 20'si de doğrulama amacıyla ayrılır. Kaynak bilgisi ve lisans Data/README.md ile THIRD-PARTY-NOTICES.md dosyalarındadır. Bu küçük örnek yalnızca eğitim amaçlıdır; gerçek yapı güvenliği değerlendirmesi için kullanılmamalıdır.
+
+## Gereksinimler
+
+- Windows 10/11
+- .NET 10 SDK veya .NET 10 Desktop Runtime
+- İlk model eğitimi sırasında önceden eğitilmiş ResNet ağının indirilebilmesi için internet bağlantısı
+- CPU'da eğitim mümkündür; ilk eğitim bilgisayar hızına göre birkaç dakika sürebilir
+
+## Klonlama ve çalıştırma
+
+PowerShell veya Windows Terminal'de:
+
+~~~powershell
+git clone https://github.com/MuhammedAHMED7/YMH219-ImageClassifier.git
+cd YMH219-ImageClassifier
+dotnet restore .\YMH219.ImageClassifier\YMH219.ImageClassifier.csproj
+dotnet run --project .\YMH219.ImageClassifier\YMH219.ImageClassifier.csproj
+~~~
+
+İlk açılışta uygulama eğitim dışı test kümesinden bir örnek gösterir. **Modeli eğit** düğmesine basın. Eğitim bittikten sonra **Görseli sınıflandır** ile tahmin alın; **Test örneği aç** düğmesi eğitimde kullanılmamış başka bir görsel seçer. Kendi görselinizi **Görsel seç** ile açabilirsiniz.
+
+Visual Studio kullanıyorsanız YMH219-ImageClassifier.slnx dosyasını açıp YMH219.ImageClassifier projesini başlatın.
+
+## Derleme
+
+~~~powershell
+dotnet build .\YMH219.ImageClassifier\YMH219.ImageClassifier.csproj -c Release
+~~~
+
+GitHub Actions her main gönderiminde ve pull request'te Windows üzerinde Release derlemesi yapar.
+
+## Test notları
+
+Uygulama açılışı, veri kümesi sayımı ve seçilmiş görselin önizlemesi yerel Windows cihazında doğrulanır. Model eğitimi, gerçek bir eğitim çalıştırması ve ayrı test kümesi sonucu aşağıdaki rapor alanında güncellenecektir. İlk eğitim sırasında internet erişimi gerekir.
+
+## Sınırlamalar
+
+- Eğitim örneği küçüktür; yeni beton türleri ve görüntü koşulları için daha fazla etiketli veri gerekir.
+- Gösterilen skorlar bu örnek veri kümesine ait model güven puanlarıdır; profesyonel mühendislik kararı değildir.
+- Uygulama Windows içindir; Linux/macOS için WinForms kullanıcı arayüzü hedeflenmemiştir.
 
