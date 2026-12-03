@@ -6,6 +6,8 @@
 
 ![Windows üzerinde çalışan Surface Lab arayüzü](docs/screenshots/01-arayuz.jpg)
 
+![Eğitim dışı görsel için gerçek model tahmini](docs/screenshots/02-test-tahmini.png)
+
 ## Özellikler
 
 - .NET 10 Windows Forms arayüzü; yeniden boyutlandırılabilir pencere ve görsel önizleme.
@@ -59,10 +61,11 @@ GitHub Actions her main gönderiminde ve pull request'te Windows üzerinde Relea
 
 ## Test notları
 
-- Release derlemesi yerel Windows cihazında 0 uyarı ve 0 hatayla tamamlandı; GitHub Actions da `78c2abe` commit'ini başarıyla derledi.
-- Uygulama açılışı, eğitim/test görsel sayımı ve test kümesinden seçilen görselin önizlemesi doğrulandı.
-- Model eğitimi başlatıldı ancak uygulama bir hata iletişim kutusunda bekledi. Bu denemede model dosyası oluşmadı; tahmin ve bağımsız test sonucu henüz doğrulanamadı.
-- İlk çalıştırmada gereken 179 MB ResNet dosyası yerel ML.NET önbelleğine indirildi. Bu dosya ve eğitilmiş model depoya eklenmez.
+- Windows Release derlemesi 0 uyarı ve 0 hatayla tamamlandı. GitHub Actions, son gönderilen commit'i Windows üzerinde derler.
+- Uygulama açılışı, 320 eğitim ve 80 bağımsız test görselinin sayımı, test örneği önizlemesi ve model eğitimi doğrulandı.
+- 80 görsellik bağımsız test kümesinde doğruluk %63,8, makro doğruluk %63,8 ve kayıp 1,045 olarak ölçüldü.
+- Eğitimde kullanılmamış `7001-159.jpg` ile `7001-145.jpg` örnekleri ayrı ayrı sınıflandırıldı. İkisinin gerçek etiketi Sağlamdı ve ikisi de doğru tahmin edildi. `7001-145.jpg` için en yüksek skor %94,6 oldu.
+- İlk eğitimde gereken yaklaşık 179 MB ResNet ağı indirildi. Ağırlık dosyası ve eğitilmiş model yerel cihazda kalır; depoya eklenmez.
 
 ## Sınırlamalar
 
