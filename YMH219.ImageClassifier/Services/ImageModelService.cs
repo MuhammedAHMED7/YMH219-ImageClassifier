@@ -50,7 +50,7 @@ public sealed class ImageModelService
 
             return true;
         }
-        catch (Exception exception) when (exception is IOException or InvalidOperationException or ArgumentException)
+        catch (Exception exception)
         {
             errorMessage = exception.Message;
             return false;

@@ -783,7 +783,9 @@ public sealed class MainForm : Form
 
     private async Task TrainModelAsync()
     {
-        SetBusy(true, "ML.NET modeli eğitiliyor. Bilgisayarın hızına göre birkaç dakika sürebilir.");
+        SetBusy(
+            true,
+            "Model eğitiliyor. İlk kullanımda yaklaşık 179 MB ResNet dosyası indirilebilir; süre internet hızına bağlıdır.");
         var progress = new Progress<string>(message =>
         {
             _activityLabel.Text = message;
@@ -844,7 +846,7 @@ public sealed class MainForm : Form
             var result = await Task.Run(() => _modelService.Predict(_selectedImagePath));
             ShowPrediction(result);
         }
-        catch (Exception exception) when (exception is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException)
+        catch (Exception exception)
         {
             MessageBox.Show(
                 this,
