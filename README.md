@@ -4,7 +4,7 @@
 
 **Öğrenci:** Muhammed AHMED · **Numara:** 250541604
 
-![Windows üzerinde çalışan Surface Lab arayüzü](docs/screenshots/01-arayuz.png)
+![Windows üzerinde çalışan Surface Lab arayüzü](docs/screenshots/01-arayuz.jpg)
 
 ## Özellikler
 
@@ -15,8 +15,6 @@
 - Test kümesinden örnek açma; görselin gerçek etiketi ile tahmini karşılaştırma.
 - JPG, PNG ve BMP dosyalarını doğrulama; eksik/bozuk görsel ve model durumları için açıklayıcı hata mesajları.
 - Eğitilen model %LOCALAPPDATA%\YMH219\ImageClassifier\model.zip konumunda tutulur; kişisel görseller ve model dosyası depoya eklenmez.
-
-![Eğitilmiş modelle bağımsız test örneği sınıflandırma ekranı](docs/screenshots/02-test-tahmini.png)
 
 ## Teknolojiler
 
@@ -61,7 +59,10 @@ GitHub Actions her main gönderiminde ve pull request'te Windows üzerinde Relea
 
 ## Test notları
 
-Uygulama açılışı, veri kümesi sayımı ve seçilmiş görselin önizlemesi yerel Windows cihazında doğrulanır. Model eğitimi, gerçek bir eğitim çalıştırması ve ayrı test kümesi sonucu aşağıdaki rapor alanında güncellenecektir. İlk eğitim sırasında internet erişimi gerekir.
+- Release derlemesi yerel Windows cihazında 0 uyarı ve 0 hatayla tamamlandı; GitHub Actions da `78c2abe` commit'ini başarıyla derledi.
+- Uygulama açılışı, eğitim/test görsel sayımı ve test kümesinden seçilen görselin önizlemesi doğrulandı.
+- Model eğitimi başlatıldı ancak uygulama bir hata iletişim kutusunda bekledi. Bu denemede model dosyası oluşmadı; tahmin ve bağımsız test sonucu henüz doğrulanamadı.
+- İlk çalıştırmada gereken 179 MB ResNet dosyası yerel ML.NET önbelleğine indirildi. Bu dosya ve eğitilmiş model depoya eklenmez.
 
 ## Sınırlamalar
 
