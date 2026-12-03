@@ -1,0 +1,9 @@
+namespace YMH219.ImageClassifier;
+
+public partial class Form1 : Form
+{
+    public Form1()
+    {
+        InitializeComponent();
+    }
+}

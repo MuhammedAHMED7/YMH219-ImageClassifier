@@ -1,0 +1,18 @@
+# Derleme ve IDE
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+TestResults/
+artifacts/
+
+# Yerel kullanıcı verisi ve eğitilmiş modeller
+model.zip
+*.mlnetmodel
+*.model
+local-data/
+user-images/
+
